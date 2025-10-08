@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Professional Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'primary-bg': 'var(--primary-bg)',
+                        'secondary-bg': 'var(--secondary-bg)',
+                        'accent-color': 'var(--accent-color)',
+                        'secondary-accent': 'var(--secondary-accent)',
+                        'text-color': 'var(--text-color)',
+                        'card-bg': 'var(--card-bg)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-primary-bg font-inter text-text-color">
+
+    <!-- Canvas for Bubble Animation -->
+    <canvas id="bubbles-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 py-4 px-6 md:px-12 flex justify-between items-center navbar-transition navbar-initial" id="navbar">
+        <div class="text-3xl font-bold cursor-pointer transition-colors duration-300 hover:text-accent-color">
+            <a href="#hero">My.Portfolio</a>
+        </div>
+        <div class="flex items-center space-x-6 md:hidden">
+            <button id="theme-toggle" class="p-2 rounded-full transition-transform duration-300 hover:scale-110">
+                ☀️
+            </button>
+            <div class="hamburger-icon" id="hamburger">
+                <svg class="w-8 h-8 text-text-color" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="nav-links hidden md:flex items-center md:space-x-8" id="nav-links">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#portfolio" class="nav-link">Portfolio</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#blog" class="nav-link">Blog</a>
+            <a href="#awards" class="nav-link">Awards</a>
+            <a href="#testimonials" class="nav-link">Testimonials</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <button id="desktop-theme-toggle" class="p-2 rounded-full transition-transform duration-300 hover:scale-110">
+                ☀️
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-24 md:pt-32">
+
+        <!-- Hero Section -->
+        <section id="hero" class="h-screen flex flex-col items-center justify-center text-center p-8">
+            <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-4 hero-title">
+                Hello, I'm <span class="hero-title-gradient bg-clip-text text-transparent">John Doe</span>
+            </h1>
+            <p class="text-lg md:text-xl max-w-2xl mb-8 hero-subtitle text-secondary-accent">
+                A passionate and results-driven <span class="text-accent-color">Web Developer</span> specializing in creating beautiful and functional digital experiences.
+            </p>
+            <div class="flex space-x-4 mb-8 hero-subtitle">
+                <a href="#contact" class="cta-button px-8 py-3 rounded-full font-bold shadow-lg">Get in Touch</a>
+                <a href="Yassine_Dhrif.pdf" id="download-cv-btn" class="secondary-cta px-8 py-3 rounded-full font-bold" download="Yassine_Dhrif.pdf">Download CV</a>
+            </div>
+            <div class="flex space-x-6 hero-subtitle">
+                <a href="#" class="social-icon">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.477 2 2 6.477 2 12c0 4.254 2.744 7.868 6.564 9.143.48.088.654-.208.654-.46 0-.227-.008-.829-.012-1.626-2.665.578-3.228-1.29-3.228-1.29-.436-1.107-1.06-1.398-1.06-1.398-.868-.592.065-.58.065-.58.96.068 1.464.986 1.464.986.852 1.46 2.235 1.037 2.778.795.087-.617.334-1.037.608-1.275-2.128-.24-4.366-1.064-4.366-4.74 0-1.047.374-1.902 1.01-2.569-.102-.24-.44-1.214.097-2.53 0 0 .824-.265 2.704.985.78-.216 1.61-.324 2.435-.328.825.004 1.655.112 2.435.328 1.88-1.25 2.704-.985 2.704-.985.538 1.316.2 2.29.098 2.53.637.667 1.01 1.522 1.01 2.569 0 3.686-2.24 4.5-4.373 4.734.342.29.646.862.646 1.74 0 1.257-.012 2.274-.012 2.585 0 .254.17.552.656.458C19.256 19.868 22 16.254 22 12c0-5.523-4.477-10-10-10z"></path>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.761s.784-1.761 1.75-1.761 1.75.79 1.75 1.761-.783 1.761-1.75 1.761zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M22.675 3.033c.895-.251 1.545-.964 1.875-1.748l.004-.015c.33-.784.148-1.638-.506-2.188s-1.606-.51-2.434.126l-.014.01c-.828.636-1.503 1.428-1.848 2.221-.345.793-.418 1.638-.204 2.584.214.946.702 1.838 1.488 2.57.786.732 1.696 1.15 2.593 1.344.897.194 1.774.198 2.583-.01.809-.208 1.55-.668 2.185-1.378l-.014-.014c.635-.71.936-1.46.885-2.245-.05-.785-.506-1.48-1.258-1.928l-.014-.01zM12 24c-6.627 0-12-5.373-12-12s5.373-12 12-12c6.627 0 12 5.373 12 12s-5.373 12-12 12zm-4.706-9.742h2.51v-.53c.01-.19-.002-.38-.036-.57-.034-.19-.088-.38-.16-.57-.106-.28-.276-.55-.494-.78-.218-.23-.482-.42-.782-.57-.14-.06-.28-.11-.42-.16-.14-.05-.28-.08-.42-.1-.132-.014-.264-.016-.396-.008h-.008v-1.7h3.832c.162 0 .307.03.435.09s.232.146.314.246c.102.13.167.27.195.42.028.15.024.3.013.45h.001v2.54h2.247v1.731h-2.247v7.269h-3.056v-9h-1.076zM12 2.12c5.44 0 9.88 4.44 9.88 9.88s-4.44 9.88-9.88 9.88-9.88-4.44-9.88-9.88 4.44-9.88 9.88-9.88z"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 section-heading staggered-child">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center md:space-x-12">
+                    <div class="md:w-1/2 staggered-child">
+                        <p class="text-lg leading-relaxed mb-4">
+                            Hi there! I'm John Doe, a passionate and results-driven web developer with a keen eye for detail. I love building responsive, user-friendly, and performant web applications. My journey into the world of web development started with a simple "Hello, World!" and has since evolved into a full-fledged obsession with creating beautiful and functional digital experiences.
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            I specialize in front-end technologies like **HTML5, CSS3, JavaScript, and modern frameworks such as React.js and Vue.js**. I am also proficient in back-end development with **Node.js, Express.js, and database management with MongoDB and PostgreSQL**.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center staggered-child">
+                        <img src="https://placehold.co/400x400/1E252D/E0E0E0?text=Profile+Pic" alt="Profile Picture of John Doe" class="rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 section-heading text-center staggered-child">My Skills</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div class="skill-item p-6 rounded-lg border-2 staggered-child">HTML5</div>
+                    <div class="skill-item p-6 rounded-lg border-2 staggered-child">CSS3</div>
+                    <div class="skill-item p-6 rounded-lg border-2 staggered-child">JavaScript</div>
+                    <div class="skill-item p-6 rounded-lg border-2 staggered-child">React.js</div>
+                    <div class="skill-item p-6 rounded-lg border-2 staggered-child">Node.js</div>
+                    <div class="skill-item p-6 rounded-lg border-2 staggered-child">Express.js</div>
+                    <div class="skill-item p-6 rounded-lg border-2 staggered-child">MongoDB</div>
+                    <div class="skill-item p-6 rounded-lg border-2 staggered-child">Tailwind CSS</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 section-heading text-center staggered-child">What I Offer</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="service-card p-8 rounded-lg text-center staggered-child">
+                        <h3 class="text-xl font-bold mb-2">Web Development</h3>
+                        <p class="text-secondary-accent">Crafting custom websites and web applications from scratch.</p>
+                    </div>
+                    <div class="service-card p-8 rounded-lg text-center staggered-child">
+                        <h3 class="text-xl font-bold mb-2">UI/UX Design</h3>
+                        <p class="text-secondary-accent">Designing intuitive and visually appealing user interfaces.</p>
+                    </div>
+                    <div class="service-card p-8 rounded-lg text-center staggered-child">
+                        <h3 class="text-xl font-bold mb-2">API Integration</h3>
+                        <p class="text-secondary-accent">Connecting applications with third-party services and APIs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 section-heading text-center staggered-child">My Work</h2>
+                <div class="flex justify-center flex-wrap gap-4 mb-8">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="web-dev">Web Dev</button>
+                    <button class="filter-btn" data-filter="ui-ux">UI/UX</button>
+                    <button class="filter-btn" data-filter="mobile">Mobile</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-container">
+                    <!-- Project Cards will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience/Timeline Section -->
+        <section id="experience" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 section-heading text-center staggered-child">Experience & Timeline</h2>
+                <div class="space-y-12">
+                    <div class="timeline-item staggered-child">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-line"></div>
+                        <div class="bg-card-bg p-6 rounded-lg border-l-4 border-accent-color">
+                            <h3 class="text-xl font-bold mb-2">Senior Web Developer</h3>
+                            <p class="text-secondary-accent">Tech Solutions Inc. | 2020 - Present</p>
+                            <ul class="list-disc list-inside mt-2 text-text-color">
+                                <li>Led the development of a company-wide internal dashboard.</li>
+                                <li>Mentored junior developers on best practices and code reviews.</li>
+                                <li>Implemented a CI/CD pipeline, reducing deployment time by 50%.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item staggered-child">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-line"></div>
+                        <div class="bg-card-bg p-6 rounded-lg border-l-4 border-accent-color">
+                            <h3 class="text-xl font-bold mb-2">Front-End Developer</h3>
+                            <p class="text-secondary-accent">Creative Agency Ltd. | 2017 - 2020</p>
+                            <ul class="list-disc list-inside mt-2 text-text-color">
+                                <li>Designed and developed responsive websites for a diverse client base.</li>
+                                <li>Collaborated with UI/UX designers to translate wireframes into code.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 section-heading text-center staggered-child">Latest Blog Posts</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <a href="#" class="blog-post-card p-6 staggered-child">
+                        <h3 class="text-xl font-bold mb-2">The Future of Web Development</h3>
+                        <p class="text-secondary-accent text-sm mb-4">Published on August 28, 2025</p>
+                        <p class="text-text-color">An exploration of emerging trends like WebAssembly and AI in web dev.</p>
+                    </a>
+                    <a href="#" class="blog-post-card p-6 staggered-child">
+                        <h3 class="text-xl font-bold mb-2">A Guide to CSS Animations</h3>
+                        <p class="text-secondary-accent text-sm mb-4">Published on July 15, 2025</p>
+                        <p class="text-text-color">A comprehensive guide to creating engaging animations with pure CSS.</p>
+                    </a>
+                    <a href="#" class="blog-post-card p-6 staggered-child">
+                        <h3 class="text-xl font-bold mb-2">React Hooks Best Practices</h3>
+                        <p class="text-secondary-accent text-sm mb-4">Published on June 20, 2025</p>
+                        <p class="text-text-color">Tips and tricks for using React hooks effectively in your projects.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awards Section -->
+        <section id="awards" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 section-heading text-center staggered-child">Awards & Recognition</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="award-item p-6 staggered-child">
+                        <h3 class="award-title">Developer of the Year 2023</h3>
+                        <p class="text-secondary-accent">Awarded by Tech Magazine</p>
+                        <p class="mt-2 text-text-color">Recognized for outstanding contributions to open-source projects.</p>
+                    </div>
+                    <div class="award-item p-6 staggered-child">
+                        <h3 class="award-title">Best Portfolio Design 2022</h3>
+                        <p class="text-secondary-accent">Awarded at the Web Creators Conference</p>
+                        <p class="mt-2 text-text-color">For a modern, user-centric, and innovative portfolio website.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 section-heading text-center staggered-child">Testimonials</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="testimonial-card p-8 rounded-lg staggered-child">
+                        <p class="text-lg mb-4 text-secondary-accent">"John is an exceptionally talented developer. His attention to detail and ability to bring complex designs to life is second to none."</p>
+                        <p class="font-bold">- Jane Smith, CEO of Innovate Co.</p>
+                    </div>
+                    <div class="testimonial-card p-8 rounded-lg staggered-child">
+                        <p class="text-lg mb-4 text-secondary-accent">"Working with John was a pleasure. He is professional, responsive, and a true expert in his field."</p>
+                        <p class="font-bold">- Mike Johnson, Project Manager</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 section-heading text-center staggered-child">Get In Touch</h2>
+                <form class="space-y-6 max-w-lg mx-auto staggered-child">
+                    <div>
+                        <input type="text" placeholder="Your Name" class="contact-input w-full p-3 rounded-lg border focus:ring-2 focus:ring-accent-color focus:outline-none">
+                    </div>
+                    <div>
+                        <input type="email" placeholder="Your Email" class="contact-input w-full p-3 rounded-lg border focus:ring-2 focus:ring-accent-color focus:outline-none">
+                    </div>
+                    <div>
+                        <textarea placeholder="Your Message" rows="5" class="contact-input w-full p-3 rounded-lg border focus:ring-2 focus:ring-accent-color focus:outline-none"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="cta-button w-full py-3 rounded-lg font-bold">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-bg py-8 text-center text-secondary-accent">
+        <p>&copy; 2025 John Doe. All rights reserved.</p>
+        <div class="flex justify-center space-x-6 mt-4">
+            <a href="#" class="social-icon">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.761s.784-1.761 1.75-1.761 1.75.79 1.75 1.761-.783 1.761-1.75 1.761zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                </svg>
+            </a>
+            <a href="#" class="social-icon">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M22.675 3.033c.895-.251 1.545-.964 1.875-1.748l.004-.015c.33-.784.148-1.638-.506-2.188s-1.606-.51-2.434.126l-.014.01c-.828.636-1.503 1.428-1.848 2.221-.345.793-.418 1.638-.204 2.584.214.946.702 1.838 1.488 2.57.786.732 1.696 1.15 2.593 1.344.897.194 1.774.198 2.583-.01.809-.208 1.55-.668 2.185-1.378l-.014-.014c.635-.71.936-1.46.885-2.245-.05-.785-.506-1.48-1.258-1.928l-.014-.01zM12 24c-6.627 0-12-5.373-12-12s5.373-12 12-12c6.627 0 12 5.373 12 12s-5.373 12-12 12zm-4.706-9.742h2.51v-.53c.01-.19-.002-.38-.036-.57-.034-.19-.088-.38-.16-.57-.106-.28-.276-.55-.494-.78-.218-.23-.482-.42-.782-.57-.14-.06-.28-.11-.42-.16-.14-.05-.28-.08-.42-.1-.132-.014-.264-.016-.396-.008h-.008v-1.7h3.832c.162 0 .307.03.435.09s.232.146.314.246c.102.13.167.27.195.42.028.15.024.3.013.45h.001v2.54h2.247v1.731h-2.247v7.269h-3.056v-9h-1.076zM12 2.12c5.44 0 9.88 4.44 9.88 9.88s-4.44 9.88-9.88 9.88-9.88-4.44-9.88-9.88 4.44-9.88 9.88-9.88z"></path>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Modal for Project Details -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close-btn">&times;</span>
+            <h3 id="modal-title" class="text-2xl font-bold text-accent-color mb-4">Project Title</h3>
+            <p id="modal-category" class="text-secondary-accent mb-2">Category: Web Dev</p>
+            <img id="modal-image" src="" alt="Project Image" class="w-full h-auto rounded-lg mb-4">
+            <p id="modal-description" class="text-lg mb-4">Project description goes here.</p>
+            <div class="flex space-x-4">
+                <a href="#" id="modal-live-link" class="modal-link">Live Demo</a>
+                <a href="#" id="modal-github-link" class="modal-link">GitHub</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="index.js"></script>
+</body>
+</html>
